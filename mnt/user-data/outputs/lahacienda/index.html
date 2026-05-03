@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistema de presentaciones interactivas — Pitch Decks" />
+  <title>Presentaciones — La Hacienda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/css/base.css" />
+  <style>
+    body { cursor: default; }
+    .cursor, .cursor-follower { display: none; }
+
+    .index-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .index-hero__bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 30% 50%, rgba(139, 26, 10, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 70% 50%, rgba(212, 168, 71, 0.08) 0%, transparent 60%);
+    }
+
+    .index-hero__grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212, 168, 71, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 168, 71, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .index-hero__inner {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .index-hero__eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .index-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .index-hero__title em {
+      font-style: italic;
+      color: var(--color-primary);
+    }
+
+    .index-hero__sub {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      max-width: 50ch;
+      margin: 0 auto 4rem;
+      line-height: 1.7;
+    }
+
+    .presentations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      text-align: left;
+    }
+
+    .presentation-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-decoration: none;
+      display: block;
+      transition: transform 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .presentation-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .presentation-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--color-border-hover);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .presentation-card:hover::before { transform: scaleX(1); }
+
+    .presentation-card__emoji {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .presentation-card__tag {
+      display: inline-block;
+      padding: 0.2rem 0.75rem;
+      border: 1px solid var(--color-primary);
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      background: rgba(212, 168, 71, 0.08);
+      margin-bottom: 1rem;
+    }
+
+    .presentation-card__name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 0.75rem;
+    }
+
+    .presentation-card__desc {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .presentation-card__cta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .index-footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--color-border);
+      font-size: 0.8rem;
+      color: var(--color-text-dim);
+    }
+  </style>
+</head>
+<body>
+
+<div class="noise-overlay" aria-hidden="true"></div>
+<div class="progress-bar" aria-hidden="true"></div>
+
+<main class="index-hero" role="main">
+  <div class="index-hero__bg" aria-hidden="true"></div>
+  <div class="index-hero__grid" aria-hidden="true"></div>
+
+  <div class="index-hero__inner">
+    <span class="index-hero__eyebrow">Sistema de presentaciones</span>
+    <h1 class="index-hero__title">
+      Pitch Decks<br>
+      <em>interactivos</em>
+    </h1>
+    <p class="index-hero__sub">
+      Presentaciones de scroll-animadas, listas para vender. Elige una marca para explorar su pitch deck.
+    </p>
+
+    <div class="presentations-grid">
+
+      <!-- La Hacienda -->
+      <a href="/brands/la-hacienda/" class="presentation-card" aria-label="Ver presentación de La Hacienda Ginger Beer">
+        <span class="presentation-card__emoji">🍺</span>
+        <span class="presentation-card__tag">Bebidas · Artesanal</span>
+        <h2 class="presentation-card__name">La Hacienda Ginger Beer</h2>
+        <p class="presentation-card__desc">
+          Presentación de ventas para La Hacienda, el ginger beer artesanal chileno. Productos, historia, KPIs y crecimiento con animaciones GSAP.
+        </p>
+        <span class="presentation-card__cta">
+          Ver presentación
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </a>
+
+      <!-- Placeholder for future brands -->
+      <div class="presentation-card" style="opacity:0.4;cursor:not-allowed;" aria-label="Próximamente">
+        <span class="presentation-card__emoji">✦</span>
+        <span class="presentation-card__tag">Próximamente</span>
+        <h2 class="presentation-card__name">Tu próxima marca</h2>
+        <p class="presentation-card__desc">
+          Agrega una nueva carpeta en <code style="font-size:0.8rem;background:rgba(255,255,255,0.05);padding:0.1rem 0.4rem;border-radius:4px;">/brands/</code> con su propio HTML, CSS y JS para crear una nueva presentación.
+        </p>
+        <span class="presentation-card__cta" style="color:var(--color-text-dim);">
+          En desarrollo
+        </span>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="index-footer" role="contentinfo">
+  Sistema de pitch decks estáticos — Deploy en Vercel · Sin build steps
+</footer>
+
+<script src="shared/js/core.js"></script>
+</body>
+</html>
